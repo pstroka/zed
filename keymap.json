@@ -1,0 +1,163 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // "shift shift": "file_finder::Toggle"
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      // "j k": "vim::NormalBefore"
+    },
+  },
+  {
+    "context": "VimControl && !menu",
+    "unbind": {
+      "space": "vim::WrappingRight",
+    },
+  },
+  {
+    "context": "(VimControl && !menu) || (!Editor && !Terminal)",
+    "bindings": {
+      // Leader mappings
+      "space e": "project_panel::Toggle",
+      "space o": "pane::RevealInProjectPanel",
+      "space Q": "zed::Quit",
+
+      // Session / Project
+      "space S F": "projects::OpenRecent",
+      "space S C": "workspace::CloseWindow",
+
+      // Find
+      "space f f": "file_finder::Toggle",
+      "space f w": "pane::DeploySearch",
+      "space f b": "tab_switcher::Toggle",
+      "space f /": "buffer_search::Deploy",
+      "space f s": "project_symbols::Toggle",
+      "space f A": "command_palette::Toggle",
+
+      // Search and replace
+      "space r /": "buffer_search::DeployReplace",
+      "space r r": [
+        "action::Sequence",
+        ["pane::DeploySearch", "search::ToggleReplace"],
+      ],
+
+      // Splits
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "\\": "pane::SplitDown",
+      "|": "pane::SplitRight",
+
+      // Git
+      "space g t": "git_panel::Toggle",
+      "space g n": "git::Commit",
+      "space g P": "git::Push",
+      "space g U": "git::PullRebase",
+      "space g r": "git::RestoreFile",
+      "space g h": "git::Restore",
+      "space g d": "git::CompareWithBranch",
+      "space g p": "editor::ToggleSelectedDiffHunks",
+      "space g b": "git::Branch",
+      "space g c": "git_graph::Open",
+
+      // UI
+      "space u t": "workspace::ToggleAllDocks",
+      "space u l": "editor::ToggleLineNumbers",
+      "space u T": "theme_selector::Toggle",
+      "space u f": "zed::ToggleFullScreen",
+      "space u h": "editor::ToggleInlayHints",
+
+      // Internal
+      "space i e": "zed::OpenSettings",
+      "space i k": "zed::OpenKeymapFile",
+      "space i R": "workspace::Reload",
+    },
+  },
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      // Navigation (g*)
+      "g d": "editor::GoToDefinition",
+      "g y": "editor::GoToTypeDefinition",
+      "g I": "editor::GoToImplementation",
+      "g D": "editor::GoToDeclaration",
+      "g r": "editor::FindAllReferences",
+      "g l": "editor::Hover",
+
+      // Next / previous (] and [ prefixes)
+      "] d": "editor::GoToDiagnostic",
+      "] g": "editor::GoToHunk",
+      "] s": "workspace::ActivateNextPane",
+      "[ d": "editor::GoToPreviousDiagnostic",
+      "[ g": "editor::GoToPreviousHunk",
+      "[ s": "workspace::ActivatePreviousPane",
+
+      // Run / debug
+      "f5": "debugger::Continue",
+      "f9": "editor::ToggleBreakpoint",
+
+      // Zoom (font size)
+      "ctrl-=": "zed::IncreaseBufferFontSize",
+      "ctrl--": "zed::DecreaseBufferFontSize",
+      "ctrl-0": "zed::ResetBufferFontSize",
+
+      // Leader mappings
+      "space q": "pane::CloseAllItems",
+      "space c": "pane::CloseActiveItem",
+
+      // Folding
+      "space z z": "editor::ToggleFold",
+      "space z o": "editor::UnfoldLines",
+      "space z c": "editor::Fold",
+      "space z O": "editor::UnfoldRecursive",
+      "space z C": "editor::FoldRecursive",
+      "space z a": "editor::UnfoldAll",
+      "space z A": "editor::FoldAll",
+      "space z e": "editor::FoldAtCurrentIndentationLevel",
+
+      // Language tools
+      "space l a": "editor::ToggleCodeActions",
+      "space l L": "task::Spawn",
+      "space l f": "editor::Format",
+      "space l o": "editor::OrganizeImports",
+      "space l r": "editor::Rename",
+      "space l s": "outline::Toggle",
+      "space l c": "editor::RunFlycheck",
+    },
+  },
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "space /": ["workspace::SendKeystrokes", "g c c"],
+    },
+  },
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      "space /": "vim::ToggleComments",
+    },
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "f7": "terminal_panel::Toggle",
+
+      // Splits
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+    },
+  },
+]
