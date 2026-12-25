@@ -43,7 +43,8 @@
 
       // Find
       "space f f": "file_finder::Toggle",
-      "space f w": "pane::DeploySearch",
+      "space f w": "text_finder::Toggle",
+      "space f W": "pane::DeploySearch",
       "space f b": "tab_switcher::Toggle",
       "space f /": "buffer_search::Deploy",
       "space f s": "project_symbols::Toggle",
@@ -180,97 +181,31 @@
   {
     "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
     "bindings": {
-      "ctrl-shift-j": "pane::SplitDown"
-    }
-  },
-  {
-    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+      "ctrl-shift-j": "pane::SplitDown",
+      "ctrl-shift-k": "pane::SplitUp",
+      "ctrl-shift-l": "pane::SplitRight",
+      "ctrl-shift-h": "pane::SplitLeft",
+    },
     "unbind": {
-      "ctrl-j": "pane::SplitDown"
+      "ctrl-j": "pane::SplitDown",
+      "ctrl-k": "pane::SplitUp",
+      "ctrl-l": "pane::SplitRight",
+      "ctrl-h": "pane::SplitLeft",
     }
   },
   {
     "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
     "bindings": {
-      "ctrl-shift-j": "pane::SplitDown"
-    }
-  },
-  {
-    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+      "ctrl-shift-j": "pane::SplitDown",
+      "ctrl-shift-k": "pane::SplitUp",
+      "ctrl-shift-l": "pane::SplitRight",
+      "ctrl-shift-h": "pane::SplitLeft",
+    },
     "unbind": {
-      "ctrl-j": "pane::SplitDown"
+      "ctrl-j": "pane::SplitDown",
+      "ctrl-k": "pane::SplitUp",
+      "ctrl-l": "pane::SplitRight",
+      "ctrl-h": "pane::SplitLeft",
     }
   },
-  {
-    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
-    "bindings": {
-      "ctrl-shift-k": "pane::SplitUp"
-    }
-  },
-  {
-    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
-    "unbind": {
-      "ctrl-k": "pane::SplitUp"
-    }
-  },
-  {
-    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
-    "bindings": {
-      "ctrl-shift-k": "pane::SplitUp"
-    }
-  },
-  {
-    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
-    "unbind": {
-      "ctrl-k": "pane::SplitUp"
-    }
-  },
-  {
-    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
-    "bindings": {
-      "ctrl-shift-l": "pane::SplitRight"
-    }
-  },
-  {
-    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
-    "unbind": {
-      "ctrl-l": "pane::SplitRight"
-    }
-  },
-  {
-    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
-    "bindings": {
-      "ctrl-shift-l": "pane::SplitRight"
-    }
-  },
-  {
-    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
-    "unbind": {
-      "ctrl-l": "pane::SplitRight"
-    }
-  },
-  {
-    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
-    "bindings": {
-      "ctrl-shift-h": "pane::SplitLeft"
-    }
-  },
-  {
-    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
-    "unbind": {
-      "ctrl-h": "pane::SplitLeft"
-    }
-  },
-  {
-    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
-    "bindings": {
-      "ctrl-shift-h": "pane::SplitLeft"
-    }
-  },
-  {
-    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
-    "unbind": {
-      "ctrl-h": "pane::SplitLeft"
-    }
-  }
 ]
