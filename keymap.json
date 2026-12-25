@@ -38,6 +38,9 @@
       "space S F": "projects::OpenRecent",
       "space S C": "workspace::CloseWindow",
 
+      // Menu
+      "space m m": ["app_menu::OpenApplicationMenu", "Zed"],
+
       // Find
       "space f f": "file_finder::Toggle",
       "space f w": "pane::DeploySearch",
@@ -58,6 +61,10 @@
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-right": "vim::ResizePaneRight",
+      "ctrl-left": "vim::ResizePaneLeft",
+      "ctrl-up": "vim::ResizePaneUp",
+      "ctrl-down": "vim::ResizePaneDown",
       "\\": "pane::SplitDown",
       "|": "pane::SplitRight",
 
@@ -81,7 +88,8 @@
       "space u h": "editor::ToggleInlayHints",
 
       // Internal
-      "space i e": "zed::OpenSettings",
+      "space i s": "zed::OpenSettings",
+      "space i e": "zed::OpenSettingsFile",
       "space i k": "zed::OpenKeymapFile",
       "space i R": "workspace::Reload",
     },
@@ -126,6 +134,7 @@
 
       // Language tools
       "space l a": "editor::ToggleCodeActions",
+      "space l l": "editor::RestartLanguageServer",
       "space l L": "task::Spawn",
       "space l f": "editor::Format",
       "space l o": "editor::OrganizeImports",
@@ -150,12 +159,118 @@
     "context": "Workspace",
     "bindings": {
       "f7": "terminal_panel::Toggle",
-
-      // Splits
+    },
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
       "ctrl-l": "workspace::ActivatePaneRight",
     },
   },
+  {
+    "context": "Picker || menu",
+    "bindings": {
+      "ctrl-j": "menu::SelectNext",
+      "ctrl-k": "menu::SelectPrevious",
+    },
+  },
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "bindings": {
+      "ctrl-shift-j": "pane::SplitDown"
+    }
+  },
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "unbind": {
+      "ctrl-j": "pane::SplitDown"
+    }
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "bindings": {
+      "ctrl-shift-j": "pane::SplitDown"
+    }
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "unbind": {
+      "ctrl-j": "pane::SplitDown"
+    }
+  },
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "bindings": {
+      "ctrl-shift-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "unbind": {
+      "ctrl-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "bindings": {
+      "ctrl-shift-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "unbind": {
+      "ctrl-k": "pane::SplitUp"
+    }
+  },
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "bindings": {
+      "ctrl-shift-l": "pane::SplitRight"
+    }
+  },
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "unbind": {
+      "ctrl-l": "pane::SplitRight"
+    }
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "bindings": {
+      "ctrl-shift-l": "pane::SplitRight"
+    }
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "unbind": {
+      "ctrl-l": "pane::SplitRight"
+    }
+  },
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "bindings": {
+      "ctrl-shift-h": "pane::SplitLeft"
+    }
+  },
+  {
+    "context": "FileFinder || (FileFinder > Picker > Editor) || (FileFinder > Picker > menu)",
+    "unbind": {
+      "ctrl-h": "pane::SplitLeft"
+    }
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "bindings": {
+      "ctrl-shift-h": "pane::SplitLeft"
+    }
+  },
+  {
+    "context": "TextFinder || (TextFinder > Picker > Editor) || (TextFinder > Picker > menu)",
+    "unbind": {
+      "ctrl-h": "pane::SplitLeft"
+    }
+  }
 ]
