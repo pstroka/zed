@@ -25,12 +25,14 @@
     },
   },
   {
-    "context": "(VimControl && !menu) || (!Editor && !Terminal)",
+    "context": "(VimControl && !menu) || (!Editor && (!Terminal || vi_mode))",
     "bindings": {
       // Leader mappings
       "space e": "project_panel::Toggle",
       "space o": "pane::RevealInProjectPanel",
       "space Q": "zed::Quit",
+      "space q": "pane::CloseAllItems",
+      "space c": "pane::CloseActiveItem",
 
       // Session / Project
       "space S F": "projects::OpenRecent",
@@ -111,10 +113,6 @@
       "ctrl-=": "zed::IncreaseBufferFontSize",
       "ctrl--": "zed::DecreaseBufferFontSize",
       "ctrl-0": "zed::ResetBufferFontSize",
-
-      // Leader mappings
-      "space q": "pane::CloseAllItems",
-      "space c": "pane::CloseActiveItem",
 
       // Folding
       "space z z": "editor::ToggleFold",
